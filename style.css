@@ -1,0 +1,149 @@
+/* Basic page styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background-color: #fde2e4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Heart background */
+.heart-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.heart {
+  position: absolute;
+  color: #ff8fa3;
+  font-size: 24px;
+  opacity: 0.7;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0.7; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Envelope and Letter */
+.envelope-wrapper {
+  position: relative;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background-color: #ffc2d1;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: all 1s ease-in-out;
+  overflow: hidden;
+}
+
+.envelope::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom right, #ffb3c6 50%, transparent 50%);
+}
+
+.envelope::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-style: solid;
+  border-width: 100px 150px;
+  border-color: transparent #ffb3c6 #ffb3c6 transparent;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background-color: #ffafcc;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 1s ease-in-out;
+  z-index: 3;
+}
+
+/* Letter slides up from below and unfolds */
+.letter {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 90%;
+  height: 95%;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  transform: translateY(100%) scaleY(0); /* start hidden below and folded */
+  transform-origin: top;
+  transition: transform 1s ease-in-out;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+.letter-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.letter-content img {
+  max-width: 80%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 3px solid #fde2e4;
+}
+
+.message-para {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.click-to-open {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #a4133c;
+  font-weight: bold;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+
+/* Open state */
+.envelope-wrapper.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-wrapper.open .letter {
+  transform: translateY(0) scaleY(1); /* slide up + unfold */
+}
+
+.envelope-wrapper.open .click-to-open {
+  opacity: 0;
+}
